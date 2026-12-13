@@ -35,7 +35,8 @@ export const ASYNC_NODES: {
 export const ASYNC_NODES_RENDEREDKEY = 'rendering';
 
 function formatDataKey(value: string) {
-    return value.replace(/-/g, '');
+    // Keep distinct property names distinct and produce a valid San identifier.
+    return value.split('').map(char => char.charCodeAt(0).toString(16)).join('_');
 }
 
 export function createPropTemplate(key: string, value: unknown, context: Context): string {
@@ -44,7 +45,7 @@ export function createPropTemplate(key: string, value: unknown, context: Context
         return ` ${key}="${value}"`;
     }
 
-    const expr = formatDataKey(`${INNER_DATA_PREFIX}${context.dataIndex}${key}`);
+    const expr = `${INNER_DATA_PREFIX}${context.dataIndex}_${formatDataKey(key)}`;
 
     if (typeof value === 'object' && isInterp(JSON.stringify(value))) {
 
