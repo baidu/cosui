@@ -96,41 +96,34 @@ export default class Calendar extends CalendarBase {
      * 构建日历列表
      */
     buildCalendarMap(value?: Date | Date[]) {
-        let calendarMap = [];
-        let values = [new Date(), new Date(new Date().getFullYear(), new Date().getMonth() + 1)];
-
-        if (value) {
-            values = Array.isArray(value) ? value : [value];
+        const values = Array.isArray(value) ? value : (value ? [value] : []);
+        const start = values[0] || new Date();
+        const panels = [start];
+        const isRange = this.data.get('type') === 'range';
+        if (isRange) {
+            const end = values[1];
+            const sameMonth = end && end.getFullYear() === start.getFullYear()
+                && end.getMonth() === start.getMonth();
+            panels.push(!end || sameMonth ? new Date(start.getFullYear(), start.getMonth() + 1, 1) : end);
         }
 
-        // pc 默认多选展示两个月份矩阵，单选展示一个月份矩阵
-        let calendarCnt = 1;
-
-        if (this.data.get('type') === 'range') {
-            calendarCnt = 2;
-        }
-
-        for (let i = 0; i < calendarCnt; i++) {
-            let currentDate = values[i];
-
-            let year = currentDate.getFullYear();
-            let month = currentDate.getMonth() + 1;
-
-            if (i > 0 && values[i - 1].getMonth() === currentDate.getMonth()) {
-                month += 1;
-            }
-
-            calendarMap.push({
+        const calendarMap = panels.map(date => {
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            return {
                 year,
                 month,
                 monthMatrix: this.buildMonthMatrix(year, month, true)
-            });
-        }
-
+            };
+        });
         this.data.set('_calendarMap', calendarMap);
 
-        // 以下是初始化选中值
-        this.initSelectedValue(value);
+        if (isRange && values.length === 1) {
+            this.updateSelectedDate(values);
+        }
+        else if (values.length) {
+            this.initSelectedValue(value);
+        }
     }
 
     updateSelectedDate(value?: Date | Date[]) {
@@ -225,7 +218,7 @@ export default class Calendar extends CalendarBase {
      * 更新日历日期的悬停状态
      */
     updateCalendarHoverStatus() {
-        let _currentHoverDate = this.data.get('_currentHoverDate');
+        const _currentHoverDate = this.data.get('_currentHoverDate');
         let currentCalendarMap = this.data.get('_calendarMap');
         let isRange = this.data.get('type') === 'range';
         let _selectedDate = this.data.get('_selectedDate');
