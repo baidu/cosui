@@ -352,8 +352,8 @@ export default class Calendar extends Component<CalendarData> {
                 if (i === 0 && j < startDay) {
                     matrix[i][j] = {
                         date: fillMonth && new Date(
-                            month === 1 ? year - 1 : year,
-                            month === 1 ? 12 : month - 2,
+                            year,
+                            month - 2,
                             prevMonthDays - startDay + j + 1
                         ),
                         currentMonth: false
@@ -363,8 +363,8 @@ export default class Calendar extends Component<CalendarData> {
                 else if (date > currentMonthDays) {
                     matrix[i][j] = {
                         date: fillMonth && new Date(
-                            month === 12 ? year + 1 : year,
-                            month === 12 ? 1 : month,
+                            year,
+                            month,
                             nextMonthDate
                         ),
                         currentMonth: false
