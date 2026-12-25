@@ -198,13 +198,13 @@ export default class Calendar extends CalendarBase {
 
     handleDayItemEntry(dayItem: DayItem) {
         let isRange = this.data.get('type') === 'range';
-        let _selectedValue = this.data.get('_selectedValue');
+        const selectedDate = this.data.get('_selectedDate');
 
-        if (!isRange || (Array.isArray(_selectedValue) && _selectedValue.length !== 1)) {
+        if (!isRange || selectedDate?.length !== 1) {
             return;
         }
         if (dayItem.disabled) {
-            this.data.set('_currentHoverDate', null);
+            this.handleDayItemLeave();
             return;
         }
         this.data.set('_currentHoverDate', dayItem.date);
@@ -212,12 +212,10 @@ export default class Calendar extends CalendarBase {
     }
 
     handleDayItemLeave() {
-        let isRange = this.data.get('type') === 'range';
-        if (!isRange) {
+        if (!this.data.get('_currentHoverDate')) {
             return;
         }
-        let _currentHoverDate = this.data.get('_currentHoverDate');
-        _currentHoverDate && this.data.set('_currentHoverDate', null);
+        this.data.set('_currentHoverDate', null);
         this.updateCalendarHoverStatus();
     }
 
@@ -225,13 +223,13 @@ export default class Calendar extends CalendarBase {
      * 更新日历日期的悬停状态
      */
     updateCalendarHoverStatus() {
-        let _currentHoverDate = this.data.get('_currentHoverDate');
         let currentCalendarMap = this.data.get('_calendarMap');
         let isRange = this.data.get('type') === 'range';
         let _selectedDate = this.data.get('_selectedDate');
-        if (!_currentHoverDate || !isRange || !Array.isArray(_selectedDate) || _selectedDate.length !== 1) {
+        if (!isRange || !_selectedDate?.length) {
             return;
         }
+        const hoverDate = _selectedDate.length === 1 ? this.data.get('_currentHoverDate') : null;
         const calendarMap = currentCalendarMap.map((item: {monthMatrix: DayItem[][]}) => {
             return {
                 ...item,
@@ -240,8 +238,8 @@ export default class Calendar extends CalendarBase {
 
                         return {
                             ...item,
-                            hoverInRange: isBetweenDate(_selectedDate[0].date, _currentHoverDate, item.date),
-                            hoverEnd: _currentHoverDate.getTime() === item.date.getTime()
+                            hoverInRange: !!hoverDate && isBetweenDate(_selectedDate[0].date, hoverDate, item.date),
+                            hoverEnd: hoverDate?.getTime() === item.date.getTime()
                         };
                     });
                 })]
