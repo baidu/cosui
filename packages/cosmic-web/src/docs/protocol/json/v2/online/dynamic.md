@@ -386,10 +386,6 @@ export default class V2OnlineDemo extends san.Component {
         if (!message) {
             return;
         }
-        if (!Array.isArray(message.updates)) {
-            this.data.set('error', '追加数据需要传入包含 updates 的更新 Message');
-            return;
-        }
         if (!this.appletContext) {
             this.data.set('error', '请先创建示例');
             return;
@@ -403,7 +399,7 @@ export default class V2OnlineDemo extends san.Component {
             return;
         }
         this.data.set('action', result.fixes.length
-            ? '数据已追加，autofix：' + result.fixes.join('；') : '数据已追加');
+            ? 'Message 已处理，autofix：' + result.fixes.join('；') : 'Message 已处理');
         this.data.set('error', '');
     }
 

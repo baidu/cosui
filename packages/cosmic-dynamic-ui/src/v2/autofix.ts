@@ -155,7 +155,12 @@ function normalizeType(type: string): string | undefined {
     if (type.includes('-')) {
         return type.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('');
     }
-    return hasOwn(BUILTIN_TYPE_ALIASES, type) ? BUILTIN_TYPE_ALIASES[type] : undefined;
+    if (hasOwn(BUILTIN_TYPE_ALIASES, type)) {
+        return BUILTIN_TYPE_ALIASES[type];
+    }
+
+    // A lowercase name is the declared name without its leading capital
+    return /^[a-z]/.test(type) ? type.charAt(0).toUpperCase() + type.slice(1) : undefined;
 }
 
 /** Mutates only the owned message. Existing state is read solely to resolve parent slots. */
