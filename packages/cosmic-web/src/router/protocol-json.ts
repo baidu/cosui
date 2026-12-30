@@ -109,6 +109,23 @@ export default [
                         name: 'autofix',
                         key: '/protocol/json/v2/api/autofix',
                         path: 'autofix'
+                    }
+                ]
+            },
+            {
+                groupName: '协议语法',
+                groupKey: 'protocol-syntax',
+                key: 'protocol-syntax',
+                leaf: [
+                    {
+                        name: 'Data 数据',
+                        key: '/protocol/json/v2/api/data',
+                        path: 'data'
+                    },
+                    {
+                        name: 'Component 组件',
+                        key: '/protocol/json/v2/api/component',
+                        path: 'component'
                     },
                     {
                         name: 'Children 子节点',
@@ -124,11 +141,6 @@ export default [
                         name: 'for 循环',
                         key: '/protocol/json/v2/api/for',
                         path: 'for'
-                    },
-                    {
-                        name: 'Data 数据',
-                        key: '/protocol/json/v2/api/data',
-                        path: 'data'
                     },
                     {
                         name: 'Action 行为',

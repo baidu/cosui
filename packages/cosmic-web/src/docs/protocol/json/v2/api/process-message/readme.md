@@ -33,6 +33,8 @@ processMessage 处理一条 Message，用于创建、更新或删除 Applet。
 |appletId|string|否|目标 Applet ID，省略时更新默认 Applet|
 |updates|Update[]|是|按顺序处理的更新列表|
 
+同一条消息可同时更新 [Component 组件](/protocol/json/v2/api/component) 和 [Data 数据](/protocol/json/v2/api/data)。各项按数组顺序执行。
+
 ### 删除
 
 ```ts

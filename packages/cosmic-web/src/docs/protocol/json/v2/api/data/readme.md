@@ -4,8 +4,9 @@ Data 存在于 Applet 中。创建 Applet 时，可以在 applet.data 中提供�
 
 ## Data 更新
 
-### Update
+以下示例可按顺序传给 applet.processMessage。使用 appletContext.processMessage 或在[在线体验](/protocol/json/v2/online)中追加消息时，需在 updates 同级添加 "version": "2.0"。若创建时指定了 appletId，还需提供相同的 appletId。
 
+### Update
 
 |字段|类型|必选|说明|
 |---|---|---|---|
@@ -52,13 +53,13 @@ path 可以指向已有数组项，也可以指向数组末尾：
         "path": "/items/0",
         "value": {"id": "a", "title": "博物馆"}
     }, {
-        "path": "/items/1/title",
-        "value": "园林"
+        "path": "/items/1",
+        "value": {"id": "b", "title": "园林"}
     }]
 }
 ```
 
-索引指向已有项时替换该项；索引等于数组长度时，在数组末尾追加一项。
+索引指向已有项时替换该项；索引等于数组长度时，在数组末尾追加一项。索引不能为负数，也不能超过数组长度。
 
 #### 删除字段或数组项
 
